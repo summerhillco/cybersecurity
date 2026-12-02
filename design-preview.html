@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summerhill Co. — three design directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cormorant+SC:wght@500;600&family=Instrument+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Hanken+Grotesk:wght@400;500;650&family=Kalam:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: oklch(0.965 0.004 100);
+    --page-ink: oklch(0.32 0.015 150);
+    --page-quiet: oklch(0.52 0.015 150);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--page-ink);
+    font: 400 16px/1.55 "Instrument Sans", system-ui, sans-serif;
+  }
+  header.intro {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 2rem;
+  }
+  header.intro h1 {
+    margin: 0 0 .5rem;
+    font: 600 1.25rem/1.3 "Instrument Sans", sans-serif;
+  }
+  header.intro p { margin: 0; max-width: 60ch; color: var(--page-quiet); }
+  header.intro .thesis {
+    margin-top: 1rem;
+    color: var(--page-ink);
+  }
+
+  .grid {
+    max-width: 92rem;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; max-width: 40rem; } }
+
+  .dir {
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: var(--radius);
+    padding: 2rem 1.75rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+  }
+  .dir .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .dir .num { font: 600 .95rem/1 var(--utility); color: var(--quiet); }
+  .dir .name { margin: .35rem 0 0; font: var(--name-font); color: var(--ink); }
+  .badge {
+    font: 600 .8rem/1 var(--utility);
+    background: var(--accent);
+    color: var(--on-accent);
+    padding: .45rem .7rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .thesis-sample { margin: 0; font: var(--display); letter-spacing: var(--display-track); color: var(--ink); text-wrap: balance; }
+  .body-sample { margin: 0; font: var(--body); color: var(--ink); max-width: 46ch; }
+  .utility-sample { margin: 0; font: var(--utility-font); color: var(--quiet); letter-spacing: var(--utility-track, 0); }
+  .cta-sample {
+    align-self: flex-start;
+    font: var(--button-font);
+    background: var(--accent);
+    color: var(--on-accent);
+    border: 0;
+    padding: .8rem 1.2rem;
+    border-radius: var(--btn-radius);
+    cursor: pointer;
+  }
+  .cta-sample:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+  .swatches li { display: grid; grid-template-columns: 2.6rem 1fr; gap: .65rem; align-items: center; }
+  .chip { width: 2.6rem; height: 2.6rem; border-radius: calc(var(--radius) / 2); background: var(--c); box-shadow: inset 0 0 0 1px var(--hair); }
+  .swatches b { display: block; font: 600 .85rem/1.2 var(--utility); }
+  .swatches span { display: block; font: 400 .75rem/1.3 var(--utility); color: var(--quiet); }
+
+  .fonts { margin: 0; font: 400 .85rem/1.5 var(--utility); color: var(--quiet); }
+  .fonts strong { color: var(--ink); font-weight: 600; }
+  .why { margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--hair); font: var(--body); font-size: .95rem; color: var(--ink); }
+
+  footer.reply { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem 4rem; color: var(--page-quiet); }
+  footer.reply strong { color: var(--page-ink); }
+
+  /* ---------- Direction 1: Letterhead ---------- */
+  .d1 {
+    --bg: oklch(0.953 0.008 60);
+    --ink: oklch(0.33 0.02 155);
+    --quiet: oklch(0.52 0.02 135);
+    --accent: oklch(0.47 0.10 152);
+    --on-accent: oklch(0.97 0.006 60);
+    --hair: oklch(0.86 0.018 75);
+    --radius: 6px;
+    --btn-radius: 2px;
+    --utility: "Instrument Sans", sans-serif;
+    --name-font: 600 1.5rem/1.1 "Cormorant Garamond", serif;
+    --display: 500 clamp(2rem, 3.2vw, 2.7rem)/1.08 "Cormorant Garamond", serif;
+    --display-track: -0.005em;
+    --body: 400 1rem/1.6 "Instrument Sans", sans-serif;
+    --utility-font: 600 1rem/1.3 "Cormorant SC", serif;
+    --utility-track: .14em;
+    --button-font: 500 .95rem/1 "Instrument Sans", sans-serif;
+  }
+  /* ---------- Direction 2: Green Booth ---------- */
+  .d2 {
+    --bg: oklch(0.31 0.03 160);
+    --ink: oklch(0.94 0.012 95);
+    --quiet: oklch(0.76 0.03 150);
+    --accent: oklch(0.82 0.09 178);
+    --on-accent: oklch(0.26 0.03 165);
+    --hair: oklch(0.42 0.03 160);
+    --radius: 18px;
+    --btn-radius: 999px;
+    --utility: "Schibsted Grotesk", sans-serif;
+    --name-font: 700 1.4rem/1.1 "Schibsted Grotesk", sans-serif;
+    --display: 700 clamp(1.9rem, 3vw, 2.5rem)/1.05 "Schibsted Grotesk", sans-serif;
+    --display-track: -0.025em;
+    --body: 400 1.08rem/1.6 "Newsreader", serif;
+    --utility-font: 600 .95rem/1.3 "Schibsted Grotesk", sans-serif;
+    --button-font: 600 .95rem/1 "Schibsted Grotesk", sans-serif;
+  }
+  /* ---------- Direction 3: Meeting Notes ---------- */
+  .d3 {
+    --bg: oklch(0.968 0.006 225);
+    --ink: oklch(0.31 0.018 205);
+    --quiet: oklch(0.54 0.02 195);
+    --accent: oklch(0.48 0.15 262);
+    --on-accent: oklch(0.97 0.006 225);
+    --hair: oklch(0.88 0.012 220);
+    --radius: 10px;
+    --btn-radius: 8px;
+    --utility: "Hanken Grotesk", sans-serif;
+    --name-font: 650 1.4rem/1.1 "Hanken Grotesk", sans-serif;
+    --display: 650 clamp(1.9rem, 3vw, 2.5rem)/1.08 "Hanken Grotesk", sans-serif;
+    --display-track: -0.02em;
+    --body: 400 1rem/1.6 "Hanken Grotesk", sans-serif;
+    --utility-font: 400 1.25rem/1.2 "Kalam", cursive;
+    --button-font: 600 .95rem/1 "Hanken Grotesk", sans-serif;
+  }
+  .d3 .utility-sample { color: var(--accent); transform: rotate(-1.5deg); transform-origin: left; }
+</style>
+</head>
+<body>
+
+<header class="intro">
+  <h1>Summerhill Co. — three design directions</h1>
+  <p>Each one is drawn from your logo, your palette, or the coffee-shop and client-office meetings you described. All three stay calm and soft, nothing orange, nothing futuristic.</p>
+  <p class="thesis">Thesis line: <strong>Enterprise-grade security, sized for small business.</strong></p>
+</header>
+
+<main class="grid">
+
+  <!-- 1 -->
+  <section class="dir d1" aria-labelledby="d1-name">
+    <div class="head">
+      <div>
+        <div class="num">Direction 1</div>
+        <h2 class="name" id="d1-name">Letterhead</h2>
+      </div>
+      <span class="badge">Recommended</span>
+    </div>
+    <p class="thesis-sample">Enterprise-grade security, sized for small business.</p>
+    <p class="body-sample">Twelve years protecting enterprise networks, now sitting across the table from owners like you: in your office, on Zoom, or over coffee.</p>
+    <p class="utility-sample">Seneca Polytechnic, Cybersecurity</p>
+    <button class="cta-sample" type="button">Contact me</button>
+    <ul class="swatches">
+      <li><span class="chip" style="--c: oklch(0.953 0.008 60)"></span><div><b>Warm Ivory · bg</b><span>oklch(0.953 0.008 60)</span></div></li>
+      <li><span class="chip" style="--c: oklch(0.33 0.02 155)"></span><div><b>Deep Forest · ink</b><span>oklch(0.33 0.02 155)</span></div></li>
+      <li><span class="chip" style="--c: oklch(0.85 0.02 75)"></span><div><b>Soft Sand · surface</b><span>oklch(0.85 0.02 75)</span></div></li>
+      <li><span class="chip" style="--c: oklch(0.71 0.03 95)"></span><div><b>Muted Taupe · panels</b><span>oklch(0.71 0.03 95)</span></div></li>
+      <li><span class="chip" style="--c: oklch(0.55 0.02 135)"></span><div><b>Sage Grey · quiet text</b><span>oklch(0.55 0.02 135)</span></div></li>
+      <li><span class="chip" style="--c: oklch(0.47 0.10 152)"></span><div><b>Moss · accent</b><span>oklch(0.47 0.10 152)</span></div></li>
+    </ul>
+    <p class="fonts"><strong>Display</strong> Cormorant Garamond · <strong>Body</strong> Instrument Sans · <strong>Utility</strong> Cormorant SC</p>
+    <p class="why">Your own palette and logo turned into a system: the S's high-contrast serif for headlines, the wordmark's spaced capitals for credentials, and one moss green, a brighter cousin of your forest, reserved for “Contact me.”</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="dir d2" aria-labelledby="d2-name">
+    <div class="head">
+      <div>
+        <div class="num">Direction 2</div>
+        <h2 class="name" id="d2-name">Green Booth</h2>
+      </div>
+    </div>
+    <p class="thesis-sample">Enterprise-grade security, sized for small business.</p>
+    <p class="body-sample">Twelve years protecting enterprise networks, now sitting across the table from owners like you: in your office, on Zoom, or over coffee.</p>
+    <p class="utility-sample">Seneca Polytechnic, Cybersecurity</p>
+    <button class="cta-sample" type="button">Contact me</button>
+    <ul class="swatches">
+      <li><span class="chip" style="--c: oklch(0.31 0.03 160)"></span><div><b>Booth Green · bg</b><span>oklch(0.31 0.03 160)</span></div></li>
+      <li><span class="chip" style="--c: oklch(0.94 0.012 95)"></span><div><b>Steamed Milk · ink</b><span>oklch(0.94 0.012 95)</span></div></li>
+      <li><span class="chip" style="--c: oklch(0.37 0.03 160)"></span><div><b>Banquette · surface</b><span>oklch(0.37 0.03 160)</span></div></li>
+      <li><span class="chip" style="--c: oklch(0.76 0.03 150)"></span><div><b>Sage Leaf · quiet text</b><span>oklch(0.76 0.03 150)</span></div></li>
+      <li><span class="chip" style="--c: oklch(0.82 0.09 178)"></span><div><b>Celadon Glaze · accent</b><span>oklch(0.82 0.09 178)</span></div></li>
+    </ul>
+    <p class="fonts"><strong>Display</strong> Schibsted Grotesk · <strong>Body</strong> Newsreader · <strong>Utility</strong> Schibsted Grotesk</p>
+    <p class="why">The coffee-shop meeting: deep green booth walls, milky foam and a celadon mug. It's darker and cosier than the others, still your green, with a plain sans for headlines and a book-like serif for the reassuring explanations.</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="dir d3" aria-labelledby="d3-name">
+    <div class="head">
+      <div>
+        <div class="num">Direction 3</div>
+        <h2 class="name" id="d3-name">Meeting Notes</h2>
+      </div>
+    </div>
+    <p class="thesis-sample">Enterprise-grade security, sized for small business.</p>
+    <p class="body-sample">Twelve years protecting enterprise networks, now sitting across the table from owners like you: in your office, on Zoom, or over coffee.</p>
+    <p class="utility-sample">fix this first: turn on MFA for email</p>
+    <button class="cta-sample" type="button">Contact me</button>
+    <ul class="swatches">
+      <li><span class="chip" style="--c: oklch(0.968 0.006 225)"></span><div><b>Notepad · bg</b><span>oklch(0.968 0.006 225)</span></div></li>
+      <li><span class="chip" style="--c: oklch(0.31 0.018 205)"></span><div><b>Graphite · ink</b><span>oklch(0.31 0.018 205)</span></div></li>
+      <li><span class="chip" style="--c: oklch(0.88 0.012 220)"></span><div><b>Ruled Line · surface</b><span>oklch(0.88 0.012 220)</span></div></li>
+      <li><span class="chip" style="--c: oklch(0.54 0.02 195)"></span><div><b>Slate Sage · quiet text</b><span>oklch(0.54 0.02 195)</span></div></li>
+      <li><span class="chip" style="--c: oklch(0.48 0.15 262)"></span><div><b>Ballpoint · accent</b><span>oklch(0.48 0.15 262)</span></div></li>
+    </ul>
+    <p class="fonts"><strong>Display</strong> Hanken Grotesk · <strong>Body</strong> Hanken Grotesk · <strong>Utility</strong> Kalam (one note per page)</p>
+    <p class="why">The security review itself: a clean notepad, graphite text and blue-pen notes marking what to fix first. It's the most plainly “clean and professional” of the three, with one handwritten touch that makes it feel like a person, not a vendor.</p>
+  </section>
+
+</main>
+
+<footer class="reply">
+  <p>Reply with <strong>1, 2, or 3</strong>. If you'd like a mix (for example, layout from 1 with the accent from 3), say so.</p>
+</footer>
+
+</body>
+</html>
